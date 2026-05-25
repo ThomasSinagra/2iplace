@@ -47,14 +47,16 @@ function autoriserUtilisateur($idUser)
 	SQLUpdate($SQL);
 }
 
-function verifUserBdd($login,$passe)
+function verifUserBdd($mail,$passe)
 {
 	// Vérifie l'identité d'un utilisateur 
 	// dont les identifiants sont passes en paramètre
 	// renvoie faux si user inconnu
 	// renvoie l'id de l'utilisateur si succès
 
-	$SQL="SELECT id FROM users WHERE pseudo='$login' AND passe='$passe'";
+	// 2iPlace : Ici on a changé ce qui est en commentaire pour adapter à notre BDD
+	//$SQL="SELECT id FROM users WHERE pseudo='$login' AND passe='$passe'";
+	$SQL="SELECT id FROM users WHERE mail='$mail' AND mot_de_passe='$passe'";
 
 	return SQLGetChamp($SQL);
 	// si on avait besoin de plus d'un champ

@@ -16,10 +16,22 @@ if (basename($_SERVER["PHP_SELF"]) != "index.php")
 
 ?>
 
+<style>
+  body{
+    background-image: url('../ressources/bg.png');
+  }
+</style>
 
-    <div class="page-header">
-      <h1>Titre</h1>
-    </div>
+<div class="hero-center">
+  <img src="ressources/FullLogo.png" alt="2i/place" class="big-logo anti-pixel">
+  <span id="text-under-title">La toile n'attend que vous</span>
+</div>
 
-    <p class="lead">Contenu </p>
-
+<?php
+if (!valider("connecte","SESSION")){
+  echo '<div class="btn-group-under-logo">';
+  echo '<a href="index.php?view=login" class="btn-connecter">Se connecter</a>';
+  echo '<a href="index.php?view=register" class="btn-inscription">S\'inscrire</a>';
+  echo '</div>';
+}
+?>

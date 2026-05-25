@@ -14,26 +14,25 @@ if ($checked = valider("remember", "COOKIE")) $checked = "checked";
 
 ?>
 
-<div class="page-header">
-	<h1>Connexion</h1>
-</div>
+
 
 <p class="lead">
-
- <form role="form" action="controleur.php">
-  <div class="form-group">
-    <label for="email">Login</label>
-    <input type="text" class="form-control" id="email" name="login" value="<?php echo $login;?>" >
-  </div>
-  <div class="form-group">
-    <label for="pwd">Passe</label>
-    <input type="password" class="form-control" id="pwd" name="passe" value="<?php echo $passe;?>">
-  </div>
-  <div class="checkbox">
-    <label><input type="checkbox" name="remember" <?php echo $checked;?> >Se souvenir de moi</label>
-  </div>
-  <button type="submit" name="action" value="Connexion" class="btn btn-default">Connexion</button>
-</form>
+<div class="bloc-info-login">
+  <form role="form" action="controleur.php">
+    <div class="login-elt">
+      <label for="email"></label>
+      <input type="text" class="form-control text-form" id="email" name="login" placeholder="Email" value="<?php echo $login;?>" >
+    </div>
+    <div class="login-elt">
+      <label for="pwd"></label>
+      <input type="password" class="form-control text-form" id="pwd" name="passe" placeholder="Mot de passe" value="<?php echo $passe;?>">
+    </div>
+    <div class="checkbox login-elt">
+      <label><input type="checkbox" name="remember" <?php echo $checked;?> >Se souvenir de moi</label>
+    </div>
+    <button type="submit" name="action" value="Connexion" class="login-elt valider-form">Connexion</button>
+  </form>
+</div>
 
 </p>
 

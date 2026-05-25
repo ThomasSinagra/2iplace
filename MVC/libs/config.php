@@ -14,6 +14,6 @@ $BDD_base="testdb_<nom>";
 $BDD_host="localhost";
 $BDD_user="root";
 $BDD_password="mysql"; // vide sous windows
-$BDD_base="2iMVC";
+$BDD_base="2i/place";
 
 ?>

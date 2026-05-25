@@ -33,6 +33,20 @@ Les formulaires de toutes les vues générées enverront leurs données vers la 
 	// Le formulaire de recherche ainsi que le lien de connexion 
 	// si l'utilisateur n'est pas connecté 
 
+
+
+
+	header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+	header("Cache-Control: post-check=0, pre-check=0", false);
+	header("Pragma: no-cache");
+	header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
+	// Trouvé sur un site web, ca permet de clear le cache, c'est chiant sinon il retiens les images et le CSS
+	// Pas retirer STP
+
+
+
+
+
 	include("templates/header.php");
 
 	// En fonction de la vue à afficher, on appelle tel ou tel template

@@ -15,9 +15,8 @@ if (basename($_SERVER["PHP_SELF"]) != "index.php")
 
 <!-- fin du wrap -->
 </div>
-
 <div id="footer">
-  <div class="container">
+  <div class="container footer-bloc">
    	 <p class="text-muted credit">
 		<?php
 		// Si l'utilisateur est connecte, on affiche un lien de deconnexion 
