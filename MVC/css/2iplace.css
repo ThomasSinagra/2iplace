@@ -196,3 +196,78 @@ body {
     image-rendering: pixelated;
 }
 /* Trouver ça sur internet, c'est la seule facon qui marche de faire un bon rendu de l'image en pixel art */
+
+
+
+/* --------------------------------  Toile  ----------------------------------------- */
+
+
+#board {
+    display: block;
+    margin: 40px auto;
+    width: 600px;
+    height: 600px;
+    
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    
+    border: 1px solid #000;
+    cursor: crosshair;
+    background-color: #ffffff;
+}
+
+.rectangle-bottom {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+
+    width: 80vw;
+    height: 22vh;
+    border: 1px solid black;
+    background-color: white;
+}
+
+.color-pick-rectangle{
+
+    margin: 12px;
+    background-color: white;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+}
+
+.rectangle-color{
+    width: 4.5vw;
+    border: 1px solid black;
+    background-color: white;
+    aspect-ratio: 1 / 1;
+    margin: 0.5vw;
+}
+
+.rectangle-color:hover{
+    width: 5.5vw;
+    margin: 0.07vw;
+}
+
+
+.aqua    { background-color: #00FFFF; }
+.black   { background-color: #000000; }
+.blue    { background-color: #0000FF; }
+.fuchsia { background-color: #FF00FF; }
+.gray    { background-color: #808080; }
+.green   { background-color: #008000; }
+.lime    { background-color: #00FF00; }
+.maroon  { background-color: #800000; }
+.navy    { background-color: #000080; }
+.olive   { background-color: #808000; }
+.purple  { background-color: #800080; }
+.red     { background-color: #FF0000; }
+.silver  { background-color: #C0C0C0; }
+.teal    { background-color: #008080; }
+.white   { background-color: #FFFFFF; }
+.yellow  { background-color: #FFFF00; }

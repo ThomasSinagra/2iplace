@@ -42,7 +42,7 @@ session_start();
 						// tout s'est bien passé, doit-on se souvenir de la personne ? 
 						if (valider("remember")) {
 							setcookie("login",$login , time()+60*60*24*30);
-							setcookie("passe",$password, time()+60*60*24*30);
+							setcookie("passe",$passe, time()+60*60*24*30);
 							setcookie("remember",true, time()+60*60*24*30);
 						} else {
 							setcookie("login","", time()-3600);
@@ -52,8 +52,25 @@ session_start();
 
 					}	
 				}
-
-				// On redirigera vers la page index automatiquement
+			break;
+			
+			case 'Inscription':
+				
+				$photo = 0;
+				if ($mail = valider("login"))
+				if ($pseudo = valider("pseudo"))
+				if ($passe = valider("passe"))
+				{
+					// createUser gère le hachage et l'insertion
+					createUser($pseudo, $passe, $mail, $photo);			
+					
+					if (verifUser($mail, $passe)) {
+						if (valider("remember")) {
+							setcookie("login", $mail, time()+60*60*24*30);
+							setcookie("passe", $passe, time()+60*60*24*30);
+						}
+					}	
+				}
 			break;
 
 			case 'Logout' :
