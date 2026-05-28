@@ -18,7 +18,7 @@ if (basename($_SERVER["PHP_SELF"]) != "index.php")
 
 <style>
   body{
-    background-image: url('../ressources/bg.png');
+    background-image: url('ressources/bg.png');
   }
 </style>
 

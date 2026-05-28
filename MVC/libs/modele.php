@@ -4,47 +4,44 @@
 // inclure ici la librairie faciliant les requêtes SQL
 include_once("maLibSQL.pdo.php");
 
-
+// modération
 function listerUtilisateurs($classe = "both")
 {
-	// NB : la présence du symbole '=' indique la valeur par défaut du paramètre s'il n'est pas fourni
-	// Cette fonction liste les utilisateurs de la base de données 
-	// et renvoie un tableau d'enregistrements. 
-	// Chaque enregistrement est un tableau associatif contenant les champs 
-	// id,pseudo,blacklist,connecte,couleur
-
-	// Lorsque la variable $classe vaut "both", elle renvoie tous les utilisateurs
-	// Lorsqu'elle vaut "bl", elle ne renvoie que les utilisateurs blacklistés
-	// Lorsqu'elle vaut "nbl", elle ne renvoie que les utilisateurs non blacklistés
-
-	$SQL = "select * from users";
-	if ($classe == "bl")
-		$SQL .= " where blacklist=1";
-	if ($classe == "nbl")
-		$SQL .= " where blacklist=0";
-	
-	// echo $SQL;
-	return parcoursRs(SQLSelect($SQL));
-
+    $SQL = "SELECT * FROM user";
+    
+    if ($classe == "bl")
+    {
+        $SQL .= " WHERE banni=1";
+    }
+    
+    if ($classe == "nbl")
+    {
+        $SQL .= " WHERE banni=0";
+    }
+    return parcoursRs(SQLSelect($SQL));
 }
 
-
-function interdireUtilisateur($idUser)
+function banUser($idUser, $idAdmin, $raison)
 {
-	// cette fonction affecte le booléen "blacklist" à vrai
-	$SQL = "UPDATE users SET blacklist=1 WHERE id='$idUser'";
-	// les apostrophes font partie de la sécurité !! 
-	// Il faut utiliser addslashes lors de la récupération 
-	// des données depuis les formulaires
+    // ban
+    $SQL = "UPDATE user SET banni=1 WHERE id='$idUser'";
+    SQLUpdate($SQL);
 
-	SQLUpdate($SQL);
+    // log
+    $SQL = "INSERT INTO bans_logs(id_user, id_admin, raison, date_action) VALUES('$idUser', '$idAdmin', '$raison', NOW())";
+    SQLInsert($SQL);
 }
 
-function autoriserUtilisateur($idUser)
+function debanUser($idUser)
 {
-	// cette fonction affecte le booléen "blacklist" à faux 
-	$SQL = "UPDATE users SET blacklist=0 WHERE id='$idUser'";
-	SQLUpdate($SQL);
+    $SQL = "UPDATE user SET banni=0 WHERE id='$idUser'";
+    SQLUpdate($SQL);
+}
+
+function promoteAdmin($idUser)
+{
+    $SQL = "UPDATE user SET admin=1 WHERE id='$idUser'";
+    SQLUpdate($SQL);
 }
 
 function verifUserBdd($mail,$passe)
@@ -72,5 +69,37 @@ function verifUserBdd($mail,$passe)
 	// on aurait du utiliser SQLSelect
 }
 
+
+// stats
+
+function getStatsHeatmap()
+{
+    $SQL = "SELECT X, Y, nombre_placements FROM Pixels ORDER BY nombre_placements DESC";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function getStatsCouleurs()
+{
+    $SQL = "SELECT id_couleur, nombre_placements FROM stats ORDER BY nombres_placement DESC";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function getVandales()
+{
+    $SQL = "SELECT p.X, p.Y, u.pseudo, u.mail FROM Pixels p JOIN user u ON p.id_user = u.id WHERE u.banni = 1";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function getDominanceCouleurs()
+{
+    $SQL = "SELECT s.id_couleur, s.placement AS total_historique, COUNT(p.couleur) AS presence_actuelle FROM stats s LEFT JOIN Pixels p ON s.id_couleur = p.couleur GROUP BY s.id_couleur, s.placement ORDER BY presence_actuelle DESC";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function getStatsUser($idUser)
+{
+    $SQL = "SELECT nombre_placement FROM user WHERE id='$idUser'";
+    return SQLGetChamp($SQL);
+}
 
 ?>
