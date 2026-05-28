@@ -228,12 +228,18 @@ body {
     height: 22vh;
     border: 1px solid black;
     background-color: white;
+
+    display: flex;
+    justify-content: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .color-pick-rectangle{
 
     margin: 12px;
     background-color: white;
+    width: 79vw;
 
     display: flex;
     justify-content: center;
@@ -252,6 +258,15 @@ body {
 .rectangle-color:hover{
     width: 5.5vw;
     margin: 0.07vw;
+}
+
+
+
+.rectangle-validation-button{
+    border: 1px black solid;
+    margin: 12px;
+    width: 100px;
+    background-color: white;
 }
 
 

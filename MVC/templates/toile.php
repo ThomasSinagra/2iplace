@@ -26,4 +26,5 @@
         <div class="rectangle-color navy"></div>
         <div class="rectangle-color purple"></div>
     </div>
+    <div class="rectangle-validation-button"></div>
 </div>

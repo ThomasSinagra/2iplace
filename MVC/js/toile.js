@@ -1,6 +1,20 @@
 let canvas = document.getElementById('board');
 let contexte_toile = canvas.getContext('2d');
 
+// Fonction pour colorier la toile à partir du JSON
+canvas.initialisation = function(donnees) {
+    let pixels = donnees.toile;
+    for (let i = 0; i < pixels.length; i++) {
+        let pixel = pixels[i];
+        let x = pixel.coords[0];
+        let y = pixel.coords[1];
+        
+        contexte_toile.fillStyle = pixel.color;
+        contexte_toile.fillRect(x, y, 1, 1);
+    }
+};
+
+
 // fond blanc
 contexte_toile.fillStyle = 'white';
 contexte_toile.fillRect(0, 0, 100, 100);
