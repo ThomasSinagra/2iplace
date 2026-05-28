@@ -56,9 +56,18 @@ function verifUserBdd($mail,$passe)
 
 	// 2iPlace : Ici on a changé ce qui est en commentaire pour adapter à notre BDD
 	//$SQL="SELECT id FROM users WHERE pseudo='$login' AND passe='$passe'";
-	$SQL="SELECT id FROM users WHERE mail='$mail' AND mot_de_passe='$passe'";
+	$SQL = "SELECT mot_de_passe, id FROM users WHERE mail='$mail'";
+    $res = parcoursRs(SQLSelect($SQL));
 
-	return SQLGetChamp($SQL);
+	//si on a un mail qui correspond, on check
+    if (count($res) > 0) {
+        $hash = $res[0]['mot_de_passe'];
+		//La aussi trouvé sur plusieurs site qui parle du hachage
+        if (password_verify($passe, $hash)) {
+            return $res[0]['id'];
+        }
+    }
+    return false;
 	// si on avait besoin de plus d'un champ
 	// on aurait du utiliser SQLSelect
 }
