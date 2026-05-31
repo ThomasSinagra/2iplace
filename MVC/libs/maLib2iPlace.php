@@ -25,4 +25,15 @@ function createUserBdd($pseudo,$passe,$mail,$photo)
     return SQLInsert($SQL);
 }
 
+function UserAllowedToPlace($idUser){
+    // Pour le moment, on ne se focus pas sur le fait d'avoir un cooldown
+    return TRUE
+}
+
+function updatePixelInDB($x, $y, $couleur, $idUser);
+{
+    $SQL = ""
+}
+
+
 ?>

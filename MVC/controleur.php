@@ -77,7 +77,31 @@ session_start();
 				session_destroy();
 			break;
 
+			case 'api_update_pixel':
+                ob_clean(); // Apparement c'est important, CF : https://stackoverflow.com/questions/45973045/extra-characters-on-php-json-return
+                header('Content-Type: application/json'); // pour présiser au client que c'est du json
+				// Pour le header, comme les json_encode, CF : https://stackoverflow.com/questions/4064444/returning-json-from-a-php-script
 
+                $x = valider("X");
+                $y = valider("Y");
+                $couleur = valider("couleur");
+                $idUser = valider("idUser");
+
+                if ($x !== false && $y !== false && $couleur !== false && $idUser !== false) {
+                    if(UserAllowedToPlace($idUser)){
+                        updatePixelInDB($x, $y, $couleur, $idUser);
+                        decrementStock($idUser);
+                        echo json_encode(["statut" => "succes"]);
+                    }
+                    else{
+                        echo json_encode(["statut" => "notEnough"]);
+                    }
+                } else {
+                    echo json_encode(["statut" => "erreur"]);
+                }
+                
+                die();
+            break;
 
 
 		}
