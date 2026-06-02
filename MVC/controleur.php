@@ -154,6 +154,15 @@ session_start();
 				$addArgs = "?view=console_gestion";
 			break;
 
+			case 'resetToile' :
+				if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION"))) {
+						header("Location: index.php?view=accueil");
+						die("");
+				}
+				$sql = "UPDATE pixels SET couleur = 0, id_user = NULL, nombre_placements = 0";
+				SQLUpdate($sql);
+			break;
+
 		}
 
 	}

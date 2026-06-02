@@ -39,7 +39,7 @@ var socket = io("http://localhost:3000");
 
 var couleurChoisie = "";
 var stockClient = 0;
-
+var estAdmin = 0;
 // Fonction de mise à jour de l'interface
 function majAffichageStock() {
     var divStock = document.getElementById('affichage-stock');
@@ -55,9 +55,10 @@ socket.on('connect', function() {
     }
 });
 
-// Réception du stock initial
-socket.on('reception_stock_initial', function(stock) {
-    stockClient = stock;
+//reception du stock initial
+socket.on('reception_stock_initial', function(donnees) {
+    stockClient = donnees.stock;
+    estAdmin = donnees.admin;
     majAffichageStock();
 });
 
@@ -120,7 +121,9 @@ socket.on('maj_pixel', function(donneesPixel) {
 socket.on('reponse_placement', function(reponse) {
     if (reponse.statut === 'valide') {
         console.log("Placement validé !");
-        stockClient--;
+        if (estAdmin == 0) {
+            stockClient--;
+        }
         majAffichageStock();
     } else {
         console.log("Erreur placement : " + reponse.statut);
@@ -149,7 +152,7 @@ canvas.addEventListener('mousedown', function(e) {
         }
 
         // Vérification du stock
-        if (stockClient <= 0) {
+        if (stockClient <= 0 && estAdmin == 0) {
             console.log("Stock vide ! Attendez la recharge.");
             return;
         }

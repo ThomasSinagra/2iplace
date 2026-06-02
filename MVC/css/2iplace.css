@@ -84,6 +84,49 @@ body {
 
 }
 
+.btn-valider {
+    background-color: #3b70e2;
+    color: #000000;
+    padding: 10px 24px;
+    text-decoration: none; /*retire le trait sous le lien, pas toucher stp*/
+    font-size: 18px;
+    border-radius: 4px;
+
+
+    /*On fixe la taille, histoire d'avoir un truc coherent avec l'autre bouton*/
+    /*C'est à l'arrache mais pas le temps*/
+    /*TODOIFTIME*/
+    width: 130px;
+    height: 45px;
+
+}
+
+
+
+.btn-reset {
+    background-color: #3b70e2;
+    color: #000000;
+    padding: 10px 24px;
+    text-decoration: none; /*retire le trait sous le lien, pas toucher stp*/
+    font-size: 18px;
+    border-radius: 4px;
+
+    /*On fixe la taille, histoire d'avoir un truc coherent avec l'autre bouton*/
+    /*C'est à l'arrache mais pas le temps*/
+    /*TODOIFTIME*/
+    width: 160px;
+    height: 45px;
+
+}
+
+
+.btn-reset:hover{
+    background-color: #ff0000
+}
+
+
+
+
 .btn-connecter:hover {
     background-color: #2b5ec2;
 }
@@ -269,4 +312,18 @@ body {
     border-radius: 5px;
     bottom: 10px;
     right: 10px;
+}
+
+
+
+
+
+.bloc-admin{
+    margin-top: calc(min(20vh,140px));
+
+
+    display: flex;
+    justify-content: flex;
+    flex-direction: column;
+    align-items: center;
 }

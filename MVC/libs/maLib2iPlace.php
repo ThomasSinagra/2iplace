@@ -35,7 +35,8 @@ function UserAllowedToPlace($idUser)
             FROM users 
             WHERE id = $idUser 
             AND banni = 0 
-            AND stock_de_pixel > 0";
+            AND stock_de_pixel > 0
+            OR admin = 1";
             
     $reponse = SQLGetChamp($SQL);
 
@@ -53,16 +54,23 @@ function updatePixelInDB($x, $y, $couleur, $idUser)
     $couleur = (int) $couleur;
     $idUser = (int) $idUser;
 
-    $SQL = "UPDATE pixels
-            SET couleur = $couleur, id_user = $idUser, nombre_placements = nombre_placements + 1
+    $SQL_pixel = "UPDATE pixels
+            SET couleur = $couleur, id_user = $idUser
             WHERE X = $x AND Y = $y";
-    return SQLUpdate($SQL);
+    $maj_pixel = SQLUpdate($SQL_pixel);
+
+    $SQL_user = "UPDATE users
+            SET nombre_placements = nombre_placements + 1
+            WHERE id = $idUser";
+    $maj_user = SQLUpdate($SQL_user);
+
+    return $maj_pixel;
 }
 
 function decrementStock($idUser)
 {
     $idUser = (int) $idUser;
-    $SQL = "UPDATE users SET stock_de_pixel = stock_de_pixel - 1 WHERE id = $idUser AND stock_de_pixel > 0";
+    $SQL = "UPDATE users SET stock_de_pixel = stock_de_pixel - 1 WHERE id = $idUser AND stock_de_pixel > 0 AND admin = 0";
     return SQLUpdate($SQL);
 }
 

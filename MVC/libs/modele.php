@@ -120,13 +120,24 @@ function getStatsUser($idUser)
 
 function getTopJoueurs()
 {
+    // var
+    $SQL = "";
     $SQL = "SELECT pseudo, nombre_placements FROM users ORDER BY nombre_placements DESC LIMIT 10";
     return parcoursRs(SQLSelect($SQL));
 }
 
 function getCouleurs()
 {
+    // var
+    $SQL = "";
     $SQL = "SELECT id_couleur, nom_couleur FROM couleurs";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function getClassementJoueurs()
+{
+    $SQL = "";
+    $SQL = "SELECT pseudo, nombre_placements FROM users ORDER BY nombre_placements DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
