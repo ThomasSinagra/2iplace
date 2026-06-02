@@ -20,7 +20,6 @@ if (!preg_match("/.*@centralelille\.fr$/", $mail))
 
 function createUserBdd($pseudo,$passe,$mail,$photo)
 {
-    // Ajout des apostrophes autour des variables pour valider la protection addslashes
     $SQL = "INSERT INTO users (pseudo, mot_de_passe, mail, nombre_placements, stock_de_pixel, temps_dernier_pixels, banni, admin, est_verifie, photo_de_profil) 
         VALUES ('$pseudo', '$passe', '$mail', 0, 10, 0, 0, 0, 0, '$photo')";
     return SQLInsert($SQL);
@@ -30,7 +29,6 @@ function UserAllowedToPlace($idUser)
 {
     $idUser = (int) $idUser;
     
-    // Vérifie si le joueur n'est pas banni ET s'il possède au moins 1 pixel en stock
     $SQL = "SELECT 1 
             FROM users 
             WHERE id = $idUser 
@@ -55,7 +53,7 @@ function updatePixelInDB($x, $y, $couleur, $idUser)
     $idUser = (int) $idUser;
 
     $SQL_pixel = "UPDATE pixels
-            SET couleur = $couleur, id_user = $idUser
+            SET couleur = $couleur, id_user = $idUser, nombre_placements = nombre_placements + 1
             WHERE X = $x AND Y = $y";
     $maj_pixel = SQLUpdate($SQL_pixel);
 
