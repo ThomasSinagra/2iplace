@@ -29,20 +29,26 @@ function createUserBdd($pseudo,$passe,$mail,$photo)
 function UserAllowedToPlace($idUser)
 {
     $idUser = (int) $idUser;
+    $SQL = "";
+    $reponse = null;
     
     // Vérifie si le joueur n'est pas banni ET s'il possède au moins 1 pixel en stock
     $SQL = "SELECT 1 
             FROM users 
             WHERE id = $idUser 
-            AND banni = 0 
-            AND stock_de_pixel > 0
-            OR admin = 1";
+            AND (
+                (banni = 0 AND stock_de_pixel > 0)
+                OR admin = 1
+            )";
             
     $reponse = SQLGetChamp($SQL);
 
-    if ($reponse == 1) {
+    if ($reponse == 1)
+    {
         return true;
-    } else {
+    }
+    else
+    {
         return false;
     }
 }

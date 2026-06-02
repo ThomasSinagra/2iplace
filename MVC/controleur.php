@@ -104,11 +104,12 @@ session_start();
                 die();
             break;
 
-			case 'UpdateAdmin' :
-                                if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION"))) {
-                                        header("Location: index.php?view=accueil");
-                                        die("");
-                                }
+			case 'Valider' :
+				if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION")))
+				{
+					header("Location: index.php?view=accueil");
+					die("");
+				}
 				$users = listerUtilisateurs();
 				$tabBanni = valider("banni", "POST");
 				$tabAdmin = valider("admin", "POST");
@@ -155,12 +156,27 @@ session_start();
 			break;
 
 			case 'resetToile' :
-				if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION"))) {
-						header("Location: index.php?view=accueil");
-						die("");
-				}
-				$sql = "UPDATE pixels SET couleur = 0, id_user = NULL, nombre_placements = 0";
-				SQLUpdate($sql);
+                $options = array();
+                $context = null;
+
+                if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION")))
+                {
+                    header("Location: index.php?view=accueil");
+                    die("");
+                }
+
+                resetToileBdd();
+
+                // nodejs
+                $options = array(
+                    'http' => array(
+                        'method'  => 'POST'
+                    )
+                );
+                $context  = stream_context_create($options);
+                file_get_contents('http://localhost:3000/api/reset_toile', false, $context);
+
+                $addArgs = "?view=console_gestion";
 			break;
 
 		}
@@ -179,13 +195,3 @@ session_start();
 	ob_end_flush();
 	
 ?>
-
-
-
-
-
-
-
-
-
-

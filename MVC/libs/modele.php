@@ -141,4 +141,20 @@ function getClassementJoueurs()
     return parcoursRs(SQLSelect($SQL));
 }
 
+function resetToileBdd()
+{
+    $SQL = "";
+    
+    $SQL = "UPDATE pixels SET couleur = 0, id_user = NULL, nombre_placements = 0";
+    return SQLUpdate($SQL);
+}
+
+function getUserPseudo($idUser)
+{
+    $SQL = "";
+    
+    $SQL = "SELECT pseudo FROM users WHERE id='$idUser'";
+    return SQLGetChamp($SQL);
+}
+
 ?>

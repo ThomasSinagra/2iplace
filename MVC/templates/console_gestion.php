@@ -65,13 +65,13 @@ foreach ($users as $u)
     <?php 
 
     mkForm("controleur.php", "post"); 
-    mkInput("hidden", "action", "UpdateAdmin"); 
     
     mkTable($tabLignes, array("Id", "Pseudo", "E-mail", "Banni", "Admin")); 
     
     echo "<br />\n";
  
-    mkInput("submit", "btn_valider", "Valider", "class=\"btn-valider\""); 
+    mkInput("submit", "action", "Valider", "class=\"btn-valider\""); 
+    endForm();
     
     mkForm("controleur.php", "post"); 
     mkInput("hidden", "action", "resetToile"); 

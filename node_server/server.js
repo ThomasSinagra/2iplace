@@ -218,7 +218,7 @@ io.on('connection', function(socket)
         // appel api post vers le serveur PHP
         var options = {
             hostname: 'localhost',
-            port: 80,
+            port: 8000,
             path: '/controleur.php?action=api_update_pixel',
             method: 'POST',
             headers: {
@@ -293,6 +293,15 @@ io.on('connection', function(socket)
     {
         console.log('id user deconnected :' + socket.id);
     });
+});
+
+// ecoute post reset
+app.post('/api/reset_toile', function(req, res) 
+{
+    cacheToile.toile = [];
+    io.emit('reception_toile', cacheToile);
+    console.log('toile reset par admin');
+    res.status(200).send('ok');
 });
 
 // listen
