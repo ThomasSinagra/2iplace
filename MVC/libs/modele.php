@@ -141,7 +141,6 @@ function getClassementJoueurs()
     return parcoursRs(SQLSelect($SQL));
 }
 
-<<<<<<< HEAD
 function resetToileBdd()
 {
     $SQL = "";
@@ -158,7 +157,6 @@ function getUserPseudo($idUser)
     return SQLGetChamp($SQL);
 }
 
-=======
 function getDominanceToile()
 {
     $SQL = "SELECT c.nom_couleur, COUNT(p.couleur) AS nb_pixels 
@@ -168,5 +166,4 @@ function getDominanceToile()
             ORDER BY nb_pixels DESC";
     return parcoursRs(SQLSelect($SQL));
 }
->>>>>>> 8eeea815e6c684b325aac1e6bbd04a3c49cbf6ec
 ?>
