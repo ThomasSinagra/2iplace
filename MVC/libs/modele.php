@@ -118,4 +118,10 @@ function getStatsUser($idUser)
     return SQLGetChamp($SQL);
 }
 
+function getClassementJoueurs()
+{
+    $SQL = "SELECT pseudo, nombre_placements FROM users ORDER BY nombre_placements DESC";
+    return parcoursRs(SQLSelect($SQL));
+}
+
 ?>

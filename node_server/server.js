@@ -82,7 +82,7 @@ function initialiserCacheToile() {
             cacheToile.couleurs.push(couleur);
         }
         
-        console.log('Cache couleurs initialisé avec ' + cacheToile.couleurs.length + ' couleurs.');
+        console.log('Cache couleurs initialisé');
 
         const reqPixels = `
             SELECT p.X, p.Y, c.nom_couleur, u.pseudo, u.photo_de_profil
@@ -108,7 +108,7 @@ function initialiserCacheToile() {
                 });
             }
             
-            console.log('Cache toile initialisé avec ' + cacheToile.toile.length + ' pixels.');
+            console.log('Cache toile initialisé');
         });
     });
 }
@@ -148,14 +148,17 @@ function envoyerStockAClient(socket, idUser) {
         return;
     }
     
-    const reqStock = "SELECT stock_de_pixel FROM users WHERE id = ?";
+    const reqStock = "SELECT stock_de_pixel, admin FROM users WHERE id = ?";
     connexionBDD.query(reqStock, [idUser], function(error, resultats) {
         if (error) {
             console.error('Erreur SQL récupération stock :', error);
             return;
         }
         if (resultats.length > 0) {
-            socket.emit('reception_stock_initial', resultats[0].stock_de_pixel);
+            socket.emit('reception_stock_initial', {
+                stock: resultats[0].stock_de_pixel,
+                admin: resultats[0].admin
+            });
         }
     });
 }
