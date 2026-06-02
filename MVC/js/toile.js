@@ -62,7 +62,7 @@ socket.on('reception_stock_initial', function(donnees) {
     majAffichageStock();
 });
 
-// Réception d'un nouveau pixel (boucle serveur)
+// reception d'un nouveau pixel (boucle serveur)
 socket.on('nouveau_pixel_stock', function() {
     if (stockClient < 10) {
         stockClient++;
@@ -77,7 +77,7 @@ socket.on('reception_toile', function(donnees) {
 
     var elementsCouleur = document.getElementsByClassName('rectangle-color');
 
-    // 1. Appliquer les couleurs de la BDD aux blocs HTML existants
+    // appliquer les couleurs de la BDD aux balise HTML
     if (donnees.couleurs) {
         for (var i = 0; i < elementsCouleur.length; i++) {
             var nomClasse = elementsCouleur[i].classList[1];
@@ -145,13 +145,13 @@ canvas.addEventListener('mousedown', function(e) {
 
     if (x >= 0 && x < 100 && y >= 0 && y < 100) {
         
-        // Sécurité côté client : on empêche l'envoi si non connecté
+        // empeche envoi si non connectré
         if (typeof iduser === 'undefined' || iduser === 0) {
             console.log("Vous devez être connecté pour placer un pixel.");
             return;
         }
 
-        // Vérification du stock
+        // verif du stock
         if (stockClient <= 0 && estAdmin == 0) {
             console.log("Stock vide ! Attendez la recharge.");
             return;

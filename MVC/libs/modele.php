@@ -96,7 +96,7 @@ function getStatsHeatmap()
 
 function getStatsCouleurs()
 {
-    $SQL = "SELECT id_couleur, placement FROM stats ORDER BY placement DESC";
+    $SQL = "SELECT id_couleur, nom_couleur, placement FROM stats ORDER BY placement DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
@@ -108,7 +108,7 @@ function getVandales()
 
 function getDominanceCouleurs()
 {
-    $SQL = "SELECT s.id_couleur, s.placement AS total, COUNT(p.couleur) AS presence_actuelle FROM stats s LEFT JOIN pixels p ON s.id_couleur = p.couleur GROUP BY s.id_couleur, s.placement ORDER BY presence_actuelle DESC";
+    $SQL = "SELECT s.id_couleur, s.placement,  AS total, COUNT(p.couleur) AS presence_actuelle FROM stats s LEFT JOIN pixels p ON s.id_couleur = p.couleur GROUP BY s.id_couleur, s.placement ORDER BY presence_actuelle DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
@@ -141,6 +141,7 @@ function getClassementJoueurs()
     return parcoursRs(SQLSelect($SQL));
 }
 
+<<<<<<< HEAD
 function resetToileBdd()
 {
     $SQL = "";
@@ -157,4 +158,15 @@ function getUserPseudo($idUser)
     return SQLGetChamp($SQL);
 }
 
+=======
+function getDominanceToile()
+{
+    $SQL = "SELECT c.nom_couleur, COUNT(p.couleur) AS nb_pixels 
+            FROM pixels p 
+            JOIN couleurs c ON p.couleur = c.id_couleur 
+            GROUP BY p.couleur, c.nom_couleur 
+            ORDER BY nb_pixels DESC";
+    return parcoursRs(SQLSelect($SQL));
+}
+>>>>>>> 8eeea815e6c684b325aac1e6bbd04a3c49cbf6ec
 ?>

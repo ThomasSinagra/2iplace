@@ -9,154 +9,110 @@ if (basename($_SERVER["PHP_SELF"]) != "index.php")
 include_once("libs/modele.php");
 include_once("libs/maLibForms.php");
 
-
-$idUserConnecte = false;
+$idUserConnecte = valider("idUser", "SESSION");
 $mesPixelsPoses = 0;
 
-$top = array();
-$tabTopJoueurs = array();
-$rang = 1;
-$u = null;
-
-$statsCouleurs = array();
-$resC = array();
-$dictCouleurs = array();
-$c = null;
-$tabCouleurs = array();
-$sc = null;
-$nomCol = "";
-
-$heatmap = array();
-$tabHeatmap = array();
-$limite = 0;
-$h = null;
-
-$vandales = array();
-$tabVandales = array();
-$limiteV = 0;
-$v = null;
-
-// stats perso
-$idUserConnecte = valider("idUser", "SESSION");
-if ($idUserConnecte !== false)
-{
+if ($idUserConnecte !== false) {
     $mesPixelsPoses = getStatsUser($idUserConnecte);
 }
 
-// top 10
-$top = getTopJoueurs();
-foreach ($top as $u)
-{
-    $tabTopJoueurs[] = array(
-        "rang" => $rang,
-        "pseudo" => htmlspecialchars($u["pseudo"]),
-        "pixels poses" => $u["nombre_placements"]
-    );
-    $rang++;
+$listeTop = getTopJoueurs();
+$tabTopJoueurs = array();
+$rangTop = 1;
+
+foreach ($listeTop as $u) {
+    $ligneTop["Rang"] = $rangTop;
+    $ligneTop["Pseudo"] = htmlspecialchars($u["pseudo"]);
+    $ligneTop["Pixels posés"] = $u["nombre_placements"];
+    
+    $tabTopJoueurs[] = $ligneTop;
+    $rangTop = $rangTop + 1;
 }
 
-// couleurs dominanttes
-$statsCouleurs = getDominanceCouleurs();
-$resC = getCouleurs();
+$listeDominance = getDominanceToile();
+$tabCouleurs = array();
+$rangCouleur = 1;
 
-foreach ($resC as $c)
-{
-    $dictCouleurs[$c["id_couleur"]] = $c["nom_couleur"];
+foreach ($listeDominance as $sc) {
+    $ligneCouleur["Rang"] = $rangCouleur;
+    $ligneCouleur["Couleur"] = $sc["nom_couleur"];
+    $ligneCouleur["Présence actuelle"] = $sc["nb_pixels"] . " pixels";
+    
+    $tabCouleurs[] = $ligneCouleur;
+    $rangCouleur = $rangCouleur + 1;
 }
 
-$rang = 1;
-foreach ($statsCouleurs as $sc)
-{
-    $nomCol = isset($dictCouleurs[$sc["id_couleur"]]) ? $dictCouleurs[$sc["id_couleur"]] : "Inconnu";
-    $tabCouleurs[] = array(
-        "rang" => $rang,
-        "couleur" => $nomCol,
-        "presence actuelle" => $sc["presence_actuelle"] . " pixels",
-        "total" => $sc["total"] . " fois"
-    );
-    $rang++;
-}
+$listeHeatmap = getStatsHeatmap();
+$tabHeatmap = array();
+$limiteH = 0;
 
-// heatmap
-$heatmap = getStatsHeatmap();
-foreach ($heatmap as $h)
-{
-    if ($limite >= 10)
-    {
+foreach ($listeHeatmap as $h) {
+    if ($limiteH >= 10) {
         break;
     }
     
-    $tabHeatmap[] = array(
-        "coord x" => $h["X"],
-        "coord y" => $h["Y"],
-        "remplacements" => $h["nombre_placements"]." fois"
-    );
-    $limite++;
+    $ligneH["Coord X"] = $h["X"];
+    $ligneH["Coord Y"] = $h["Y"];
+    $ligneH["Remplacements"] = $h["nombre_placements"] . " fois";
+    
+    $tabHeatmap[] = $ligneH;
+    $limiteH = $limiteH + 1;
 }
 
-// vandales
-$vandales = getVandales();
-foreach ($vandales as $v)
-{
-    if ($limiteV >= 10)
-    {
+$listeVandales = getVandales();
+$tabVandales = array();
+$limiteV = 0;
+
+foreach ($listeVandales as $v) {
+    if ($limiteV >= 10) {
         break;
     }
     
-    $tabVandales[] = array(
-        "pseudo" => htmlspecialchars($v["pseudo"]),
-        "coord x" => $v["X"],
-        "coord y" => $v["Y"]
-    );
-    $limiteV++;
+    $ligneV["Pseudo"] = htmlspecialchars($v["pseudo"]);
+    $ligneV["Coord X"] = $v["X"];
+    $ligneV["Coord Y"] = $v["Y"];
+    
+    $tabVandales[] = $ligneV;
+    $limiteV = $limiteV + 1;
 }
 
 ?>
 
 <div class="container">
     
-    <!-- stat perso -->
     <?php
-    if ($idUserConnecte !== false)
-    {
+    if ($idUserConnecte !== false) {
         echo "<div>\n";
-        echo "<h2>mes statistiques</h2>\n";
-        echo "<p>vous avez pose " . $mesPixelsPoses . " pixels sur la toile</p>\n";
+        echo "<h2>Mes statistiques</h2>\n";
+        echo "<p>Vous avez posé " . $mesPixelsPoses . " pixels sur la toile.</p>\n";
         echo "</div>\n";
     }
     ?>
 
-    <!-- top 10 -->
     <div>
-        <h2>top 10 des joueurs</h2>
-        <?php mkTable($tabTopJoueurs, array("rang", "pseudo", "pixels poses")); ?>
+        <h2>Top 10 des joueurs</h2>
+        <?php mkTable($tabTopJoueurs, array("Rang", "Pseudo", "Pixels posés")); ?>
     </div>
 
-    <!-- dominance couleurs -->
     <div>
-        <h2>couleurs dominantes</h2>
-        <?php mkTable($tabCouleurs, array("rang", "couleur", "presence actuelle", "total")); ?>
+        <h2>Couleurs dominantes</h2>
+        <?php mkTable($tabCouleurs, array("Rang", "Couleur", "Présence actuelle")); ?>
     </div>
 
-    <!-- heatmap -->
     <div>
-        <h2>zones de conflit</h2>
-        <p>les 10 pixels les plus disputes sur la toile.</p>
-        <?php mkTable($tabHeatmap, array("coord x", "coord y", "remplacements")); ?>
+        <h2>Zones de conflit</h2>
+        <p>Les 10 pixels les plus disputés sur la toile.</p>
+        <?php mkTable($tabHeatmap, array("Coord X", "Coord Y", "Remplacements")); ?>
     </div>
 
-    <!-- vandales -->
     <div>
-        <h2>pixels vandalises</h2>
-        <p>les 10 derniers pixels poses par des joueurs bannis.</p>
+        <h2>Pixels vandalisés</h2>
+        <p>Les 10 derniers pixels posés par des joueurs bannis.</p>
         <?php
-        if (count($tabVandales) > 0)
-        {
-            mkTable($tabVandales, array("pseudo", "coord x", "coord y"));
-        }
-        else
-        {
-            echo "<p>aucun pixel vandalise</p>\n";
+        if (count($tabVandales) > 0) {
+            mkTable($tabVandales, array("Pseudo", "Coord X", "Coord Y"));
+        } else {
+            echo "<p>Aucun pixel vandalisé.</p>\n";
         }
         ?>
     </div>
