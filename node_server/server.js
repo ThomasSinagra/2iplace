@@ -36,9 +36,9 @@ const io = new Server(server, {
 // on à dit qu'on utilisait les id de base (ceux utilisés par le prof aux TP) le temps de dev
 const connexionBDD = mysql.createConnection({
     host: 'localhost',
-    user: 'root',
-    password: 'mysql',
-    database: '2i/place'
+    user: 'lilian',
+    password: 'ght8CD%E7apmp!',
+    database: '2i_place'
 });
 
 // test co bdd
@@ -214,7 +214,7 @@ io.on('connection', function(socket)
         // appel api post vers le serveur PHP
         var options = {
             hostname: 'localhost',
-            port: 80,
+            port: 8000,
             path: '/controleur.php?action=api_update_pixel',
             method: 'POST',
             headers: {

@@ -105,6 +105,10 @@ session_start();
             break;
 
 			case 'UpdateAdmin' :
+                                if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION"))) {
+                                        header("Location: index.php?view=accueil");
+                                        die("");
+                                }
 				$users = listerUtilisateurs();
 				$tabBanni = valider("banni", "POST");
 				$tabAdmin = valider("admin", "POST");
