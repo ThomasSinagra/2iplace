@@ -15,6 +15,7 @@ if (!preg_match("/.*@centralelille\.fr$/", $mail))
 	{
 		return false;
     }
+    return true;
 }
 
 function createUserBdd($pseudo,$passe,$mail,$photo)
@@ -25,14 +26,44 @@ function createUserBdd($pseudo,$passe,$mail,$photo)
     return SQLInsert($SQL);
 }
 
-function UserAllowedToPlace($idUser){
-    // Pour le moment, on ne se focus pas sur le fait d'avoir un cooldown
-    return TRUE
+function UserAllowedToPlace($idUser)
+{
+    $idUser = (int) $idUser;
+    
+    // Vérifie si le joueur n'est pas banni ET s'il possède au moins 1 pixel en stock
+    $SQL = "SELECT 1 
+            FROM users 
+            WHERE id = $idUser 
+            AND banni = 0 
+            AND stock_de_pixel > 0";
+            
+    $reponse = SQLGetChamp($SQL);
+
+    if ($reponse == 1) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
-function updatePixelInDB($x, $y, $couleur, $idUser);
+function updatePixelInDB($x, $y, $couleur, $idUser)
 {
-    $SQL = ""
+    $x = (int) $x;
+    $y = (int) $y;
+    $couleur = (int) $couleur;
+    $idUser = (int) $idUser;
+
+    $SQL = "UPDATE pixels
+            SET couleur = $couleur, id_user = $idUser, nombre_placements = nombre_placements + 1
+            WHERE X = $x AND Y = $y";
+    return SQLUpdate($SQL);
+}
+
+function decrementStock($idUser)
+{
+    $idUser = (int) $idUser;
+    $SQL = "UPDATE users SET stock_de_pixel = stock_de_pixel - 1 WHERE id = $idUser AND stock_de_pixel > 0";
+    return SQLUpdate($SQL);
 }
 
 

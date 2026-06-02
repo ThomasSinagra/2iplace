@@ -225,7 +225,7 @@ body {
     border-radius: 10px;
 
     width: 80vw;
-    height: 22vh;
+    height: max(22vh,130px);
     border: 1px solid black;
     background-color: white;
 
@@ -261,28 +261,12 @@ body {
 }
 
 
+#affichage-stock {
+    width: 195px;
+    height: 20px;
 
-.rectangle-validation-button{
-    border: 1px black solid;
-    margin: 12px;
-    width: 100px;
-    background-color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    bottom: 10px;
+    right: 10px;
 }
-
-
-.aqua    { background-color: #00FFFF; }
-.black   { background-color: #000000; }
-.blue    { background-color: #0000FF; }
-.fuchsia { background-color: #FF00FF; }
-.gray    { background-color: #808080; }
-.green   { background-color: #008000; }
-.lime    { background-color: #00FF00; }
-.maroon  { background-color: #800000; }
-.navy    { background-color: #000080; }
-.olive   { background-color: #808000; }
-.purple  { background-color: #800080; }
-.red     { background-color: #FF0000; }
-.silver  { background-color: #C0C0C0; }
-.teal    { background-color: #008080; }
-.white   { background-color: #FFFFFF; }
-.yellow  { background-color: #FFFF00; }
