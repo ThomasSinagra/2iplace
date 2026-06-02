@@ -1,5 +1,29 @@
+<?php
+include_once("libs/modele.php");
+
+$idUser = false;
+$banni = false;
+$afficherInterface = false;
+
+// verif connexion ou ban 
+if (valider("connecte", "SESSION"))
+{
+    $idUser = valider("idUser", "SESSION");
+    $banni = isBanni($idUser);
+    
+    if ($banni == false)
+    {
+        $afficherInterface = true;
+    }
+}
+?>
+
 <canvas id="board" width="100" height="100"></canvas>
 
+<?php
+if ($afficherInterface == true)
+{
+?>
 <div id="barre inferieur" class="rectangle-bottom">
     <div class="color-pick-rectangle">
         <div class="rectangle-color white"></div>
@@ -25,6 +49,9 @@
     </div>
     <div id="affichage-stock"></div>
 </div>
+<?php
+}
+?>
 
 
 <script src="http://localhost:3000/socket.io/socket.io.js"></script>

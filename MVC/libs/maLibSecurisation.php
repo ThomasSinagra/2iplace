@@ -33,7 +33,7 @@ function verifUser($login,$password)
 	// il faut appeler session_start ! 
 	// Le controleur le fait déjà !!
 	$pseudo = getUserPseudo($id);
-	$_SESSION["pseudo"] = $login;
+	$_SESSION["pseudo"] = $pseudo;
 	$_SESSION["idUser"] = $id;
 	$_SESSION["connecte"] = true;
 	$_SESSION["heureConnexion"] = date("H:i:s");

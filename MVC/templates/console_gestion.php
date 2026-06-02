@@ -18,8 +18,6 @@ if (!valider("connecte", "SESSION") || !isAdmin($_SESSION["idUser"])) {
 $users = null;
 $tabLignes = null; //pas sur des null mdrr
 $u = null;
-$cbBanni = "";
-$cbAdmin = "";
 
 
 $users = listerUtilisateurs();

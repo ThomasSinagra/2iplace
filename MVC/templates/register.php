@@ -33,17 +33,13 @@ if ($checked = valider("remember", "COOKIE")) $checked = "checked";
     </div>
     <div class="login-elt">
       <label for="email"></label>
-      <input type="password" class="form-control text-form" id="pwd validation" name="passe validation" placeholder="Valider mot de passe" value="<?php echo $login;?>" >
+      <input type="password" class="form-control text-form" id="pwd validation" name="passe validation" placeholder="Valider mot de passe" value="" >
     </div>
     <div class="checkbox login-elt">
       <label><input type="checkbox" name="remember" <?php echo $checked;?> >Se souvenir de moi</label>
     </div>
-    <button type="submit" name="action" value="Inscription" class="login-elt valider-form">Connexion</button>
+    <button type="submit" name="action" value="Inscription" class="login-elt valider-form">Inscription</button>
   </form>
 </div>
 
 </p>
-
-
-
-

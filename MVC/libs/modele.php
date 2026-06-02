@@ -60,6 +60,19 @@ function isAdmin($idUser)
     return false;
 }
 
+function isBanni($idUser)
+{
+    $res = array();
+    
+    $SQL = "SELECT banni FROM users WHERE id='$idUser'";
+    $res = parcoursRs(SQLSelect($SQL));
+    if (count($res) > 0)
+    {
+        return $res[0]['banni'] == 1;
+    }
+    return false;
+}
+
 function verifUserBdd($mail,$passe)
 {
 	// Vérifie l'identité d'un utilisateur 
@@ -94,21 +107,9 @@ function getStatsHeatmap()
     return parcoursRs(SQLSelect($SQL));
 }
 
-function getStatsCouleurs()
-{
-    $SQL = "SELECT id_couleur, nom_couleur, placement FROM stats ORDER BY placement DESC";
-    return parcoursRs(SQLSelect($SQL));
-}
-
 function getVandales()
 {
     $SQL = "SELECT p.X, p.Y, u.pseudo, u.mail FROM pixels p JOIN users u ON p.id_user = u.id WHERE u.banni = 1";
-    return parcoursRs(SQLSelect($SQL));
-}
-
-function getDominanceCouleurs()
-{
-    $SQL = "SELECT s.id_couleur, s.placement,  AS total, COUNT(p.couleur) AS presence_actuelle FROM stats s LEFT JOIN pixels p ON s.id_couleur = p.couleur GROUP BY s.id_couleur, s.placement ORDER BY presence_actuelle DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
@@ -120,39 +121,18 @@ function getStatsUser($idUser)
 
 function getTopJoueurs()
 {
-    // var
-    $SQL = "";
     $SQL = "SELECT pseudo, nombre_placements FROM users ORDER BY nombre_placements DESC LIMIT 10";
     return parcoursRs(SQLSelect($SQL));
 }
 
-function getCouleurs()
-{
-    // var
-    $SQL = "";
-    $SQL = "SELECT id_couleur, nom_couleur FROM couleurs";
-    return parcoursRs(SQLSelect($SQL));
-}
-
-function getClassementJoueurs()
-{
-    $SQL = "";
-    $SQL = "SELECT pseudo, nombre_placements FROM users ORDER BY nombre_placements DESC";
-    return parcoursRs(SQLSelect($SQL));
-}
-
 function resetToileBdd()
-{
-    $SQL = "";
-    
+{   
     $SQL = "UPDATE pixels SET couleur = 0, id_user = NULL, nombre_placements = 0";
     return SQLUpdate($SQL);
 }
 
 function getUserPseudo($idUser)
 {
-    $SQL = "";
-    
     $SQL = "SELECT pseudo FROM users WHERE id='$idUser'";
     return SQLGetChamp($SQL);
 }
@@ -162,8 +142,67 @@ function getDominanceToile()
     $SQL = "SELECT c.nom_couleur, COUNT(p.couleur) AS nb_pixels 
             FROM pixels p 
             JOIN couleurs c ON p.couleur = c.id_couleur 
+            WHERE p.nombre_placements > 0 
             GROUP BY p.couleur, c.nom_couleur 
             ORDER BY nb_pixels DESC";
     return parcoursRs(SQLSelect($SQL));
+}
+
+function createUserBdd($pseudo, $passe, $mail, $photo)
+{
+    $SQL = "INSERT INTO users (pseudo, mot_de_passe, mail, nombre_placements, stock_de_pixel, temps_dernier_pixels, banni, admin, est_verifie, photo_de_profil) 
+        VALUES ('$pseudo', '$passe', '$mail', 0, 10, 0, 0, 0, 0, '$photo')";
+    return SQLInsert($SQL);
+}
+
+function UserAllowedToPlace($idUser)
+{
+    $idUser = (int) $idUser;
+    $reponse = null;
+    
+    $SQL = "SELECT 1 
+            FROM users 
+            WHERE id = $idUser 
+            AND (
+                (banni = 0 AND stock_de_pixel > 0)
+                OR admin = 1
+            )";
+            
+    $reponse = SQLGetChamp($SQL);
+
+    if ($reponse == 1)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+function updatePixelInDB($x, $y, $couleur, $idUser)
+{
+    $x = (int) $x;
+    $y = (int) $y;
+    $couleur = (int) $couleur;
+    $idUser = (int) $idUser;
+    $SQL_pixel = "";
+    $maj_pixel = null;
+    $SQL_user = "";
+    $maj_user = null;
+
+    $SQL_pixel = "UPDATE pixels SET couleur = $couleur, id_user = $idUser, nombre_placements = nombre_placements + 1 WHERE X = $x AND Y = $y";
+    $maj_pixel = SQLUpdate($SQL_pixel);
+
+    $SQL_user = "UPDATE users SET nombre_placements = nombre_placements + 1 WHERE id = $idUser";
+    $maj_user = SQLUpdate($SQL_user);
+
+    return $maj_pixel;
+}
+
+function decrementStock($idUser)
+{
+    $SQL = "UPDATE users SET stock_de_pixel = stock_de_pixel - 1 WHERE id = $idUser AND stock_de_pixel > 0 AND admin = 0";
+    return SQLUpdate($SQL);
 }
 ?>
