@@ -7,7 +7,7 @@ include_once("maLibSQL.pdo.php");
 // modération
 function listerUtilisateurs($classe = "both")
 {
-    $SQL = "SELECT * FROM user";
+    $SQL = "SELECT * FROM users";
     
     if ($classe == "bl")
     {
@@ -24,7 +24,7 @@ function listerUtilisateurs($classe = "both")
 function banUser($idUser, $idAdmin, $raison)
 {
     // ban
-    $SQL = "UPDATE user SET banni=1 WHERE id='$idUser'";
+    $SQL = "UPDATE users SET banni=1 WHERE id='$idUser'";
     SQLUpdate($SQL);
 
     // log
@@ -34,13 +34,19 @@ function banUser($idUser, $idAdmin, $raison)
 
 function debanUser($idUser)
 {
-    $SQL = "UPDATE user SET banni=0 WHERE id='$idUser'";
+    $SQL = "UPDATE users SET banni=0 WHERE id='$idUser'";
     SQLUpdate($SQL);
 }
 
 function promoteAdmin($idUser)
 {
-    $SQL = "UPDATE user SET admin=1 WHERE id='$idUser'";
+    $SQL = "UPDATE users SET admin=1 WHERE id='$idUser'";
+    SQLUpdate($SQL);
+}
+
+function demoteAdmin($idUser)
+{
+    $SQL = "UPDATE users SET admin=0 WHERE id='$idUser'";
     SQLUpdate($SQL);
 }
 
@@ -98,7 +104,7 @@ function getDominanceCouleurs()
 
 function getStatsUser($idUser)
 {
-    $SQL = "SELECT nombre_placement FROM user WHERE id='$idUser'";
+    $SQL = "SELECT nombre_placement FROM users WHERE id='$idUser'";
     return SQLGetChamp($SQL);
 }
 

@@ -77,6 +77,7 @@ session_start();
 				session_destroy();
 			break;
 
+
 			case 'api_update_pixel':
                 ob_clean(); // Apparement c'est important, CF : https://stackoverflow.com/questions/45973045/extra-characters-on-php-json-return
                 header('Content-Type: application/json'); // pour présiser au client que c'est du json
@@ -103,6 +104,51 @@ session_start();
                 die();
             break;
 
+			case 'UpdateAdmin' :
+				$users = listerUtilisateurs();
+				$tabBanni = valider("banni", "POST");
+				$tabAdmin = valider("admin", "POST");
+				$idAdmin = valider("idUser", "SESSION");
+
+				foreach ($users as $u)
+				{
+					$id = $u["id"];
+
+
+					// gerer ban
+					if ($tabBanni && isset($tabBanni[$id]))
+					{
+						if ($u["banni"] == 0)
+						{
+							banUser($id, $idAdmin, "console");
+						}
+					}
+					else
+					{
+						if ($u["banni"] == 1)
+						{
+							debanUser($id);
+						}
+					}
+
+					// gerer admin
+					if ($tabAdmin && isset($tabAdmin[$id]))
+					{
+						if ($u["admin"] == 0)
+						{
+							promoteAdmin($id);
+						}
+					}
+					else
+					{
+						if ($u["admin"] == 1)
+						{
+							demoteAdmin($id);
+						}
+					}
+				}
+				$addArgs = "?view=console_gestion";
+			break;
 
 		}
 
