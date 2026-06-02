@@ -32,44 +32,67 @@ session_start();
 			// Connexion //////////////////////////////////////////////////
 			case 'Connexion' :
 				// On verifie la presence des champs login et passe
-				if ($login = valider("login"))
-				if ($passe = valider("passe"))
+				$login = valider("login");
+				$passe = valider("passe");
+
+				if ($login && $passe)
 				{
 					// On verifie l'utilisateur, 
 					// et on crée des variables de session si tout est OK
 					// Cf. maLibSecurisation
-					if (verifUser($login,$passe)) {
+					if (verifUser($login, $passe))
+					{
 						// tout s'est bien passé, doit-on se souvenir de la personne ? 
-						if (valider("remember")) {
-							setcookie("login",$login , time()+60*60*24*30);
-							setcookie("passe",$passe, time()+60*60*24*30);
-							setcookie("remember",true, time()+60*60*24*30);
-						} else {
-							setcookie("login","", time()-3600);
-							setcookie("passe","", time()-3600);
-							setcookie("remember",false, time()-3600);
+						
+						if (valider("remember"))
+						{
+							setcookie("login", $login, time()+60*60*24*30);
+							setcookie("passe", $passe, time()+60*60*24*30);
+							setcookie("remember", true, time()+60*60*24*30);
 						}
-
-					}	
+						else
+						{
+							setcookie("login", "", time()-3600);
+							setcookie("passe", "", time()-3600);
+							setcookie("remember", false, time()-3600);
+						}
+					}
+					else
+					{
+						$addArgs = "?view=login&msg=erreur";
+					}
 				}
 			break;
 			
 			case 'Inscription':
-				
 				$photo = 0;
-				if ($mail = valider("login"))
-				if ($pseudo = valider("pseudo"))
-				if ($passe = valider("passe"))
+				$mail = valider("login");
+				$pseudo = valider("pseudo");
+				$passe = valider("passe");
+				$passe_confirm = valider("passe validation");
+
+				if ($mail && $pseudo && $passe && $passe_confirm && $passe == $passe_confirm)
 				{
 					// createUser gère le hachage et l'insertion
-					createUser($pseudo, $passe, $mail, $photo);			
-					
-					if (verifUser($mail, $passe)) {
-						if (valider("remember")) {
-							setcookie("login", $mail, time()+60*60*24*30);
-							setcookie("passe", $passe, time()+60*60*24*30);
+					if (createUser($pseudo, $passe, $mail, $photo) === false)
+					{
+						$addArgs = "?view=register&msg=mail";
+					}
+					else
+					{
+						if (verifUser($mail, $passe))
+						{
+							if (valider("remember"))
+							{
+								setcookie("login", $mail, time()+60*60*24*30);
+								setcookie("passe", $passe, time()+60*60*24*30);
+							}
 						}
-					}	
+					}
+				}
+				else
+				{
+					$addArgs = "?view=register&msg=erreur";
 				}
 			break;
 
@@ -156,9 +179,6 @@ session_start();
 			break;
 
 			case 'resetToile' :
-                $options = array();
-                $context = null;
-
                 if (!valider("connecte", "SESSION") || !isAdmin(valider("idUser", "SESSION")))
                 {
                     header("Location: index.php?view=accueil");
@@ -177,6 +197,48 @@ session_start();
                 file_get_contents('http://localhost:3000/api/reset_toile', false, $context);
 
                 $addArgs = "?view=console_gestion";
+			break;
+
+			case 'ModifierProfil' :
+				if (!valider("connecte", "SESSION"))
+				{
+					header("Location: index.php?view=accueil");
+					die("");
+				}
+
+				$idUser = valider("idUser", "SESSION");
+				$pseudo = valider("pseudo", "POST");
+				$passe = valider("passe", "POST");
+				$passe_confirm = valider("passe_confirm", "POST");
+
+				if ($pseudo)
+				{
+					updateUserInfos($idUser, $pseudo);
+					$_SESSION["pseudo"] = $pseudo;
+				}
+
+				if ($passe && $passe_confirm && $passe == $passe_confirm)
+				{
+					$passeHache = password_hash($passe, PASSWORD_BCRYPT);
+					updateUserPassword($idUser, $passeHache);
+				}
+
+				$addArgs = "?view=profil";
+			break;
+
+			case 'SupprimerCompte' :
+				if (!valider("connecte", "SESSION"))
+				{
+					header("Location: index.php?view=accueil");
+					die("");
+				}
+
+				$idUser = valider("idUser", "SESSION");
+				
+				deleteUser($idUser);
+				session_destroy();
+
+				$addArgs = "?view=accueil";
 			break;
 
 		}

@@ -62,8 +62,6 @@ function isAdmin($idUser)
 
 function isBanni($idUser)
 {
-    $res = array();
-    
     $SQL = "SELECT banni FROM users WHERE id='$idUser'";
     $res = parcoursRs(SQLSelect($SQL));
     if (count($res) > 0)
@@ -157,9 +155,6 @@ function createUserBdd($pseudo, $passe, $mail, $photo)
 
 function UserAllowedToPlace($idUser)
 {
-    $idUser = (int) $idUser;
-    $reponse = null;
-    
     $SQL = "SELECT 1 
             FROM users 
             WHERE id = $idUser 
@@ -182,15 +177,6 @@ function UserAllowedToPlace($idUser)
 
 function updatePixelInDB($x, $y, $couleur, $idUser)
 {
-    $x = (int) $x;
-    $y = (int) $y;
-    $couleur = (int) $couleur;
-    $idUser = (int) $idUser;
-    $SQL_pixel = "";
-    $maj_pixel = null;
-    $SQL_user = "";
-    $maj_user = null;
-
     $SQL_pixel = "UPDATE pixels SET couleur = $couleur, id_user = $idUser, nombre_placements = nombre_placements + 1 WHERE X = $x AND Y = $y";
     $maj_pixel = SQLUpdate($SQL_pixel);
 
@@ -204,5 +190,35 @@ function decrementStock($idUser)
 {
     $SQL = "UPDATE users SET stock_de_pixel = stock_de_pixel - 1 WHERE id = $idUser AND stock_de_pixel > 0 AND admin = 0";
     return SQLUpdate($SQL);
+}
+
+function getUserInfo($idUser)
+{
+    $SQL = "SELECT pseudo, mail FROM users WHERE id='$idUser'";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function updateUserInfos($idUser, $pseudo)
+{
+    $SQL = "UPDATE users SET pseudo='$pseudo' WHERE id='$idUser'";
+    return SQLUpdate($SQL);
+}
+
+function updateUserPassword($idUser, $passeHache)
+{
+    $SQL = "UPDATE users SET mot_de_passe='$passeHache' WHERE id='$idUser'";
+    return SQLUpdate($SQL);
+}
+
+function deleteUser($idUser)
+{
+    $SQL = "";
+    $SQL2 = "";
+
+    $SQL = "UPDATE pixels SET id_user = NULL WHERE id_user = '$idUser'";
+    SQLUpdate($SQL);
+
+    $SQL2 = "DELETE FROM users WHERE id = '$idUser'";
+    return SQLDelete($SQL2);
 }
 ?>

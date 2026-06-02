@@ -15,11 +15,6 @@ if (!valider("connecte", "SESSION") || !isAdmin($_SESSION["idUser"])) {
     die("");
 }
 
-$users = null;
-$tabLignes = null; //pas sur des null mdrr
-$u = null;
-
-
 $users = listerUtilisateurs();
 $tabLignes = array();
 

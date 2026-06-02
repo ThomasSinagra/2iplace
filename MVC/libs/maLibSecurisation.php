@@ -20,8 +20,6 @@ include_once "modele.php";	// Car on utilise la fonction connecterUtilisateur()
  */
 function verifUser($login,$password)
 {
-    $id = false;
-    $pseudo = "";
     $id = verifUserBdd($login,$password);
 
     if (!$id)

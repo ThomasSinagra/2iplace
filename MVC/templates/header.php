@@ -28,9 +28,12 @@ echo "<?xml version=\"1.0\" encoding=\"utf-8\" ?>";
             <a href="index.php?view=toile" class="nav-item">Toile</a>
             <a href="index.php?view=classement" class="nav-item">Classement</a>
             <?php
-            if (valider("connecte", "SESSION")) {
+            if (valider("connecte", "SESSION"))
+            {
+                echo '<a href="index.php?view=profil" class="nav-item">Mon profil</a>';
                 include_once("libs/modele.php");
-                if (isAdmin($_SESSION["idUser"])) {
+                if (isAdmin($_SESSION["idUser"]))
+                {
                     echo '<a href="index.php?view=console_gestion" class="nav-item">Administration</a>';
                 }
             }

@@ -1,8 +1,6 @@
 <?php
 include_once("libs/modele.php");
 
-$idUser = false;
-$banni = false;
 $afficherInterface = false;
 
 // verif connexion ou ban 
