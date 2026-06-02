@@ -50,6 +50,16 @@ function demoteAdmin($idUser)
     SQLUpdate($SQL);
 }
 
+function isAdmin($idUser)
+{
+    $SQL = "SELECT admin FROM users WHERE id='$idUser'";
+    $res = parcoursRs(SQLSelect($SQL));
+    if (count($res) > 0) {
+        return $res[0]['admin'] == 1;
+    }
+    return false;
+}
+
 function verifUserBdd($mail,$passe)
 {
 	// Vérifie l'identité d'un utilisateur 

@@ -10,6 +10,11 @@ if (basename($_SERVER["PHP_SELF"]) != "index.php")
 include_once("libs/modele.php");
 include_once("libs/maLibForms.php");
 
+if (!valider("connecte", "SESSION") || !isAdmin($_SESSION["idUser"])) {
+    header("Location: index.php?view=accueil");
+    die("");
+}
+
 $users = null;
 $tabLignes = null; //pas sur des null mdrr
 $u = null;
