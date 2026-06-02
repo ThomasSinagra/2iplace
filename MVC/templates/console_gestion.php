@@ -60,7 +60,7 @@ foreach ($users as $u)
 
 ?>
 
-<div class="container">
+<div class="bloc-admin">
     <h2>Administration</h2>
     <?php 
 
@@ -71,8 +71,12 @@ foreach ($users as $u)
     
     echo "<br />\n";
  
-    mkInput("submit", "btn_valider", "Valider", "class=\"btn-connecter\""); 
+    mkInput("submit", "btn_valider", "Valider", "class=\"btn-valider\""); 
     
+    mkForm("controleur.php", "post"); 
+    mkInput("hidden", "action", "resetToile"); 
+
+    mkInput("submit", "btn_valider", "Reset la toile", "class=\"btn-reset\""); 
     endForm(); 
     ?>
 </div>

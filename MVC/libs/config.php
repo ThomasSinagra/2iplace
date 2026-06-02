@@ -12,8 +12,8 @@ $BDD_base="testdb_<nom>";
 
 // MACHINE LINUX 
 $BDD_host="localhost";
-$BDD_user="lilian";
-$BDD_password="ght8CD%E7apmp!"; // vide sous windows
-$BDD_base="2i_place";
+$BDD_user="root";
+$BDD_password="mysql"; // vide sous windows
+$BDD_base="2i/place";
 
 ?>

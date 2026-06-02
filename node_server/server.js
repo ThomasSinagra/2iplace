@@ -36,9 +36,9 @@ const io = new Server(server, {
 // on à dit qu'on utilisait les id de base (ceux utilisés par le prof aux TP) le temps de dev
 const connexionBDD = mysql.createConnection({
     host: 'localhost',
-    user: 'lilian',
-    password: 'ght8CD%E7apmp!',
-    database: '2i_place'
+    user: 'root',
+    password: 'mysql',
+    database: '2i/place'
 });
 
 // test co bdd
@@ -65,13 +65,14 @@ function initialiserCacheToile() {
     const reqCouleurs = "SELECT id_couleur, nom_couleur, code_hexadecimal FROM couleurs";
     
     connexionBDD.query(reqCouleurs, function(errCouleurs, resCouleurs) {
+        let i = 0;
         if (errCouleurs) {
             console.error('Erreur SQL couleurs :', errCouleurs);
             return;
         }
         
         cacheToile.couleurs = [];
-        for (let i = 0; i < resCouleurs.length; i++) {
+        for (i = 0; i < resCouleurs.length; i++) {
             let ligne = resCouleurs[i];
             let couleur = {
                 id: ligne.id_couleur,
@@ -214,7 +215,7 @@ io.on('connection', function(socket)
         // appel api post vers le serveur PHP
         var options = {
             hostname: 'localhost',
-            port: 8000,
+            port: 80,
             path: '/controleur.php?action=api_update_pixel',
             method: 'POST',
             headers: {
