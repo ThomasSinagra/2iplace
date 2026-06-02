@@ -90,32 +90,44 @@ function verifUserBdd($mail,$passe)
 
 function getStatsHeatmap()
 {
-    $SQL = "SELECT X, Y, nombre_placements FROM Pixels ORDER BY nombre_placements DESC";
+    $SQL = "SELECT X, Y, nombre_placements FROM pixels ORDER BY nombre_placements DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
 function getStatsCouleurs()
 {
-    $SQL = "SELECT id_couleur, nombre_placements FROM stats ORDER BY nombres_placement DESC";
+    $SQL = "SELECT id_couleur, placement FROM stats ORDER BY placement DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
 function getVandales()
 {
-    $SQL = "SELECT p.X, p.Y, u.pseudo, u.mail FROM Pixels p JOIN user u ON p.id_user = u.id WHERE u.banni = 1";
+    $SQL = "SELECT p.X, p.Y, u.pseudo, u.mail FROM pixels p JOIN users u ON p.id_user = u.id WHERE u.banni = 1";
     return parcoursRs(SQLSelect($SQL));
 }
 
 function getDominanceCouleurs()
 {
-    $SQL = "SELECT s.id_couleur, s.placement AS total_historique, COUNT(p.couleur) AS presence_actuelle FROM stats s LEFT JOIN Pixels p ON s.id_couleur = p.couleur GROUP BY s.id_couleur, s.placement ORDER BY presence_actuelle DESC";
+    $SQL = "SELECT s.id_couleur, s.placement AS total, COUNT(p.couleur) AS presence_actuelle FROM stats s LEFT JOIN pixels p ON s.id_couleur = p.couleur GROUP BY s.id_couleur, s.placement ORDER BY presence_actuelle DESC";
     return parcoursRs(SQLSelect($SQL));
 }
 
 function getStatsUser($idUser)
 {
-    $SQL = "SELECT nombre_placement FROM users WHERE id='$idUser'";
+    $SQL = "SELECT nombre_placements FROM users WHERE id='$idUser'";
     return SQLGetChamp($SQL);
+}
+
+function getTopJoueurs()
+{
+    $SQL = "SELECT pseudo, nombre_placements FROM users ORDER BY nombre_placements DESC LIMIT 10";
+    return parcoursRs(SQLSelect($SQL));
+}
+
+function getCouleurs()
+{
+    $SQL = "SELECT id_couleur, nom_couleur FROM couleurs";
+    return parcoursRs(SQLSelect($SQL));
 }
 
 ?>

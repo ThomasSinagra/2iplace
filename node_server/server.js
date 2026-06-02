@@ -36,9 +36,9 @@ const io = new Server(server, {
 // on à dit qu'on utilisait les id de base (ceux utilisés par le prof aux TP) le temps de dev
 const connexionBDD = mysql.createConnection({
     host: 'localhost',
-    user: 'lilian',
-    password: 'ght8CD%E7apmp!',
-    database: '2i_place'
+    user: 'root',
+    password: 'mysql',
+    database: '2i/place'
 });
 
 // test co bdd
